@@ -12,6 +12,16 @@ The design target is the *linguistic uncanny valley*: fluent visual pattern on o
   </a>
 </p>
 
+## ASCII replacement specimen
+
+<p align="center">
+  <a href="specimens/uncanny-script-ascii-replacement-specimen.png">
+    <img src="specimens/uncanny-script-ascii-replacement-specimen.png" alt="UncannyScript Mono ASCII replacement specimen — glyph anatomy, full ASCII character set, hospital pathology report, emergency warning panel, and continuous writing sample" width="100%">
+  </a>
+</p>
+
+A light-field companion to the sheet above: glyph anatomy and familiarity contamination, the complete printable ASCII set at 600 UPM, two official-interface context tests, and a continuous writing sample. Click to open the full-resolution sheet.
+
 ## The 15-second film
 
 <a href="demo/uncannyscript-mono-15s-1080p.mp4">
@@ -76,7 +86,7 @@ The source design brief also discusses a bold cut, phonetic marks, the Chinese c
 3. Select **UncannyScript Mono** in any application that can use a local TrueType font.
 4. Type only basic ASCII. Replacement glyphs for out-of-range characters are not part of this release.
 
-The film and specimen sheet use the font as designed. For a quick look at the actual glyph set without installing anything, open the [specimen sheet](specimens/uncanny-script-specimen.png).
+The film and both specimen sheets use the font as designed. For a quick look at the actual glyph set without installing anything, open the [specimen sheet](specimens/uncanny-script-specimen.png) or the [ASCII replacement specimen](specimens/uncanny-script-ascii-replacement-specimen.png).
 
 ### Try the sample effect
 
@@ -110,6 +120,7 @@ docs/
   source-brief.zh-CN.txt
 specimens/
   uncanny-script-specimen.png
+  uncanny-script-ascii-replacement-specimen.png
 demo/
   uncannyscript-mono-15s-1080p.mp4
   uncannyscript-mono-15s-1080p-poster.jpg

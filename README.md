@@ -35,9 +35,10 @@ A light-field companion to the sheet above: glyph anatomy and familiarity contam
 - Six movements: cold open → title → glyph inventory → letter anatomy → familiar contamination → sign-off
 - English-only on-screen typography, built for international release
 - Background music: the first 15 seconds of **“Tethered to This World” by Infinity Frequencies**
+- Distributed cut: the NTSC-treated scanline/analog pass (1.18 MB; final audio AAC 128 kbps)
 - The renderer also retains its original procedural sound-design path for self-contained builds
 
-The film's display typography is generated from the font in this repository; its interface labels use system label faces. The complete source, including the renderer and its procedural soundtrack synthesiser, is in [`motion/`](motion/).
+The film's display typography is generated from the font in this repository; its interface labels use system label faces. The renderer in [`motion/`](motion/) produces the clean master and retains its procedural soundtrack synthesiser; the distributed MP4 above is the NTSC-treated cut.
 
 ## What makes it uncanny
 
@@ -144,7 +145,7 @@ python motion/render_showcase.py --poster   # regenerate the specimen sheet
 python motion/render_showcase.py --stills   # review stills in motion/preview/
 ```
 
-The delivered MP4 uses the external music path: the first 15 seconds of the track are trimmed, loudness-normalised to −16 LUFS, given short fades, and muxed as AAC 256 kbps. The source music file is not stored separately in the repository. The render is deterministic for a given input soundtrack.
+The clean master from the renderer uses the external music path: the first 15 seconds of the track are trimmed, loudness-normalised to −16 LUFS, given short fades, and muxed as AAC 256 kbps. The distributed MP4 is an NTSC-treated variant of the film (the same 15.00-second edit and soundtrack, with AAC 128 kbps in the final encode); the renderer below produces the clean master. The source music file is not stored separately in the repository. The clean render is deterministic for a given input soundtrack.
 
 Label typography uses Cascadia Mono and Bahnschrift when available; set `DSH_LABEL_FONT` or `DSH_DISPLAY_FONT` to point at alternatives. The specimen typeface itself is always loaded from `fonts/UncannyScriptMono-Regular.ttf`.
 

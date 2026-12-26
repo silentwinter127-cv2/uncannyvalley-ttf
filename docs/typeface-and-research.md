@@ -213,6 +213,8 @@ These are checks of the *available data*, not a guarantee that the font will beh
 
 The motion study is a 1920 × 1080, 30 fps, 15.00-second film. The delivered cut uses the first 15 seconds of **“Tethered to This World” by Infinity Frequencies** as its stereo music bed. Its visual system is built from near-black, bone white and a single acid-green accent. It uses a clinical HUD, measurement grids, fine registration marks, glow, grain, scan lines and horizontal cut glitches. On-screen typography is English-only so the piece can travel without a language-specific reading frame.
 
+The distributed MP4 is the **NTSC-treated cut**: it keeps the same 15.00-second edit and music bed, with an analog-style scanline/comb texture and a lighter AAC 128 kbps final encode. The renderer described in §7 produces the clean master.
+
 ### 6.1 Timeline
 
 | Time | Movement | On-screen content | Function |
@@ -253,8 +255,10 @@ The film and specimen sheet are generated from the font in this repository. The 
 - Phase 1 — Pillow draws each 1920 × 1080 frame at 30 fps with deterministic timing.
 - Phase 2 — NumPy applies bloom, vignette, scan lines, grain, flicker and cut glitches.
 - Phase 3 — FFmpeg encodes raw frames to H.264 (1080p, CRF 20, yuv420p, fast-start container).
-- Phase 4 — the delivered cut takes the first 15 seconds of the external track, trims it to the 15.00-second duration, applies the fades and normalises loudness to −16 LUFS. Without `--music`, a NumPy/SciPy synthesiser builds the original stereo fallback: drone bed, boom, riser, tick, ping and glitch generators, plus a convolution reverb.
+- Phase 4 — the clean master takes the first 15 seconds of the external track, trims it to the 15.00-second duration, applies the fades and normalises loudness to −16 LUFS. Without `--music`, a NumPy/SciPy synthesiser builds the original stereo fallback: drone bed, boom, riser, tick, ping and glitch generators, plus a convolution reverb.
 - Phase 5 — FFmpeg muxes the soundtrack as AAC 256 kbps.
+
+**Distributed cut.** The MP4 in `demo/` is the NTSC-treated version of this master: edit, timing, typography and soundtrack are unchanged, while the final encode carries the analog-style scanline/comb look and uses AAC 128 kbps. The renderer below produces the clean 256 kbps master.
 
 Labels use Cascadia Mono and Bahnschrift when present; the typeface always comes from `fonts/UncannyScriptMono-Regular.ttf`. The specimen sheet is a still composition rendered from the same code base.
 

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+motion/preview/
+motion/render.log
+motion/test_crf*.mp4
+demo/palette_tmp.png

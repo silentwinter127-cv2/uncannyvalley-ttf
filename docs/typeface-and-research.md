@@ -211,7 +211,7 @@ These are checks of the *available data*, not a guarantee that the font will beh
 
 ## 6. The 15-second film
 
-The motion study is a 1920 × 1080, 30 fps, 15.00-second film with stereo procedural sound. Its visual system is built from near-black, bone white and a single acid-green accent. It uses a clinical HUD, measurement grids, fine registration marks, glow, grain, scan lines and horizontal cut glitches. On-screen typography is English-only so the piece can travel without a language-specific reading frame.
+The motion study is a 1920 × 1080, 30 fps, 15.00-second film. The delivered cut uses the first 15 seconds of **“Tethered to This World” by Infinity Frequencies** as its stereo music bed. Its visual system is built from near-black, bone white and a single acid-green accent. It uses a clinical HUD, measurement grids, fine registration marks, glow, grain, scan lines and horizontal cut glitches. On-screen typography is English-only so the piece can travel without a language-specific reading frame.
 
 ### 6.1 Timeline
 
@@ -230,7 +230,7 @@ The motion study is a 1920 × 1080, 30 fps, 15.00-second film with stereo proced
 - **Grid:** 144 px module, fine registration marks, 96 px safe margins.
 - **Typography:** the typeface appears at large display sizes for specimen moments; clinical labels use Cascadia Mono; large specimen counts use Bahnschrift.
 - **Motion:** horizontal shutter reveals, scanning lines, detection brackets, measured fades, and hard cuts at 2.0, 4.8, 7.2, 9.9 and 12.3 seconds. The cuts are preceded by a short glitch envelope; no transition dissolves are used between movements.
-- **Sound:** a low drone bed with sub tones, filtered rumble and tape-like hiss; impacts at the cuts; mechanical ticks on reveal beats; quiet pings for structural arrivals; noise glitches at the transitions. There is no voice-over.
+- **Sound:** the first 15 seconds of “Tethered to This World” by Infinity Frequencies, trimmed to picture and finished with a 0.15-second fade-in, a 0.7-second fade-out and loudness normalisation to −16 LUFS. There is no voice-over. The renderer retains a procedural fallback score for builds that supply no external track.
 
 ### 6.3 Subtitles
 
@@ -253,12 +253,12 @@ The film and specimen sheet are generated from the font in this repository. The 
 - Phase 1 — Pillow draws each 1920 × 1080 frame at 30 fps with deterministic timing.
 - Phase 2 — NumPy applies bloom, vignette, scan lines, grain, flicker and cut glitches.
 - Phase 3 — FFmpeg encodes raw frames to H.264 (1080p, CRF 20, yuv420p, fast-start container).
-- Phase 4 — a NumPy/SciPy synthesiser builds the stereo soundtrack: drone bed, boom, riser, tick, ping and glitch generators, plus a convolution reverb.
-- Phase 5 — FFmpeg loudness-normalises the soundtrack and muxes it as AAC 256 kbps.
+- Phase 4 — the delivered cut takes the first 15 seconds of the external track, trims it to the 15.00-second duration, applies the fades and normalises loudness to −16 LUFS. Without `--music`, a NumPy/SciPy synthesiser builds the original stereo fallback: drone bed, boom, riser, tick, ping and glitch generators, plus a convolution reverb.
+- Phase 5 — FFmpeg muxes the soundtrack as AAC 256 kbps.
 
 Labels use Cascadia Mono and Bahnschrift when present; the typeface always comes from `fonts/UncannyScriptMono-Regular.ttf`. The specimen sheet is a still composition rendered from the same code base.
 
-The render is deterministic. Re-running the command reproduces the same frame timing, motion and audio design.
+The render is deterministic for a given audio input. Re-running the command reproduces the same frame timing, motion and soundtrack processing. The source music file is not stored separately in this repository; the background music remains the property of its creator.
 
 ---
 

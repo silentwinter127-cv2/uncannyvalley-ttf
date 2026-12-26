@@ -34,9 +34,10 @@ A light-field companion to the sheet above: glyph anatomy and familiarity contam
 - 1920 × 1080, 30 fps, 15.00 s, H.264 / AAC
 - Six movements: cold open → title → glyph inventory → letter anatomy → familiar contamination → sign-off
 - English-only on-screen typography, built for international release
-- Original procedural sound design: low drone, sub impacts, mechanical ticks, scanning tones and cut glitches
+- Background music: the first 15 seconds of **“Tethered to This World” by Infinity Frequencies**
+- The renderer also retains its original procedural sound-design path for self-contained builds
 
-The film's display typography is generated from the font in this repository; its interface labels use system label faces. The complete source, including the soundtrack synthesiser, is in [`motion/`](motion/).
+The film's display typography is generated from the font in this repository; its interface labels use system label faces. The complete source, including the renderer and its procedural soundtrack synthesiser, is in [`motion/`](motion/).
 
 ## What makes it uncanny
 
@@ -136,12 +137,16 @@ Requirements: Python 3.11+, `ffmpeg` on `PATH`, and the Python dependencies belo
 
 ```bash
 python -m pip install -r motion/requirements.txt
-python motion/render_showcase.py --render   # 15 s film + procedural audio
+python motion/render_showcase.py --render   # 15 s film + original procedural soundtrack
+python motion/render_showcase.py --render --music "/path/to/track.mp3"
+                                            # 15 s film + first 15 s of an external track
 python motion/render_showcase.py --poster   # regenerate the specimen sheet
 python motion/render_showcase.py --stills   # review stills in motion/preview/
 ```
 
-The renderer is deterministic. Label typography uses Cascadia Mono and Bahnschrift when available; set `DSH_LABEL_FONT` or `DSH_DISPLAY_FONT` to point at alternatives. The specimen typeface itself is always loaded from `fonts/UncannyScriptMono-Regular.ttf`.
+The delivered MP4 uses the external music path: the first 15 seconds of the track are trimmed, loudness-normalised to −16 LUFS, given short fades, and muxed as AAC 256 kbps. The source music file is not stored separately in the repository. The render is deterministic for a given input soundtrack.
+
+Label typography uses Cascadia Mono and Bahnschrift when available; set `DSH_LABEL_FONT` or `DSH_DISPLAY_FONT` to point at alternatives. The specimen typeface itself is always loaded from `fonts/UncannyScriptMono-Regular.ttf`.
 
 ## Using it responsibly
 
@@ -150,8 +155,9 @@ This is a display and conceptual typeface. Its intended use is specimen layouts,
 ## Credits
 
 - Typeface, source brief and foundry identity: **Linguistic Uncanny Valley Foundry** / [silentwinter127-cv2](https://github.com/silentwinter127-cv2)
-- Motion study: rendered procedurally from the font in [`motion/render_showcase.py`](motion/render_showcase.py)
+- Motion study: visuals and layout rendered procedurally from the font in [`motion/render_showcase.py`](motion/render_showcase.py)
+- Background music: **“Tethered to This World” by Infinity Frequencies** (first 15 seconds, used as the film's soundtrack)
 
 ## License
 
-No reuse or redistribution license has been declared for this repository yet. The font is published here for inspection and demonstration. If you intend to redistribute or modify it, please open an issue first.
+No reuse or redistribution license has been declared for this repository yet. The font is published here for inspection and demonstration. If you intend to redistribute or modify it, please open an issue first. The background music is a separate work and remains the property of its creator.

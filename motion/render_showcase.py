@@ -2,12 +2,14 @@
 """
 UncannyScript Mono - 15 second motion graphics showcase.
 
-Renders the 1080p / 30 fps film frame by frame with Pillow + NumPy, synthesises
-its soundtrack with NumPy + SciPy, and muxes both with FFmpeg.
+Renders the 1080p / 30 fps film frame by frame with Pillow + NumPy. By default
+it synthesises a soundtrack with NumPy + SciPy; pass --music PATH to use the
+first 15 seconds of an external audio file instead. Muxes with FFmpeg.
 
 Usage:
     python render_showcase.py --stills       # quick review stills
-    python render_showcase.py --render       # full film + audio
+    python render_showcase.py --render       # full film + procedural audio
+    python render_showcase.py --render --music track.mp3  # film + external music
     python render_showcase.py --poster       # README specimen sheet
 
 Requires: Python 3.11+, pillow, numpy, scipy, ffmpeg on PATH.
@@ -1266,7 +1268,7 @@ def cmd_poster() -> None:
     print(out)
 
 
-def cmd_render() -> None:
+def cmd_render(music: str | None = None) -> None:
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     tmp = Path(tempfile.mkdtemp(prefix="usv_render_"))
     try:
@@ -1274,14 +1276,39 @@ def cmd_render() -> None:
         audio_wav = tmp / "audio_raw.wav"
         audio_norm = tmp / "audio_norm.wav"
         out = OUT_DIR / "uncannyscript-mono-15s-1080p.mp4"
-        print("Synthesising soundtrack...")
-        audio = make_audio()
-        write_wav(audio_wav, audio)
-
-        print("Rendering 450 frames...")
         ff = shutil.which("ffmpeg")
         if not ff:
             raise RuntimeError("ffmpeg not found on PATH")
+
+        if music:
+            music_path = Path(music).expanduser()
+            if not music_path.is_file():
+                raise FileNotFoundError(f"music file not found: {music_path}")
+            print("Preparing 15 s music bed...")
+            cmd = [
+                ff, "-y", "-loglevel", "error", "-i", str(music_path),
+                "-t", str(DURATION), "-vn",
+                "-af",
+                "atrim=0:15,asetpts=PTS-STARTPTS,"
+                "loudnorm=I=-16:TP=-1.5:LRA=11,"
+                "afade=t=in:st=0:d=0.15,"
+                "afade=t=out:st=14.3:d=0.7,"
+                "aresample=48000",
+                "-ar", "48000", "-c:a", "pcm_s16le", str(audio_norm),
+            ]
+            subprocess.run(cmd, check=True)
+        else:
+            print("Synthesising soundtrack...")
+            audio = make_audio()
+            write_wav(audio_wav, audio)
+            print("Normalising loudness...")
+            cmd = [
+                ff, "-y", "-loglevel", "error", "-i", str(audio_wav),
+                "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "pcm_s16le", str(audio_norm),
+            ]
+            subprocess.run(cmd, check=True)
+
+        print("Rendering 450 frames...")
         cmd = [
             ff, "-y", "-loglevel", "error",
             "-f", "rawvideo", "-vcodec", "rawvideo", "-pix_fmt", "rgb24",
@@ -1303,12 +1330,6 @@ def cmd_render() -> None:
         rc = proc.wait()
         if rc != 0:
             raise RuntimeError(f"ffmpeg video encode failed ({rc}):\n{err}")
-        print("Normalising loudness...")
-        cmd = [
-            ff, "-y", "-loglevel", "error", "-i", str(audio_wav),
-            "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-c:a", "pcm_s16le", str(audio_norm),
-        ]
-        subprocess.run(cmd, check=True)
         print("Muxing...")
         cmd = [
             ff, "-y", "-loglevel", "error", "-i", str(video_tmp), "-i", str(audio_norm),
@@ -1326,6 +1347,8 @@ def main() -> None:
     parser.add_argument("--stills", action="store_true")
     parser.add_argument("--poster", action="store_true")
     parser.add_argument("--render", action="store_true")
+    parser.add_argument("--music", metavar="PATH", default=None,
+                        help="use the first 15 seconds of PATH as the soundtrack")
     args = parser.parse_args()
     _init_luts()
     if args.stills:
@@ -1333,7 +1356,7 @@ def main() -> None:
     if args.poster:
         cmd_poster()
     if args.render:
-        cmd_render()
+        cmd_render(args.music)
     if not (args.stills or args.poster or args.render):
         parser.print_help()
 
